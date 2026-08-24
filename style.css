@@ -1,0 +1,576 @@
+/* =========================================================
+   DESIGN TOKENS
+   A small system of colors, spacing, and easing curves so
+   every value in this file traces back to one source.
+========================================================= */
+:root {
+  /* Backdrop */
+  --bg-deep: #090a12;
+  --bg-panel: #0f1120;
+
+  /* Accent gradient: violet -> cyan */
+  --accent-violet: #8b5cf6;
+  --accent-violet-strong: #7c3aed;
+  --accent-cyan: #22d3ee;
+  --accent-gradient: linear-gradient(135deg, var(--accent-violet) 0%, var(--accent-cyan) 100%);
+
+  /* Glass surface */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-bg-strong: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-blur: blur(22px);
+
+  /* Text */
+  --text-primary: #f3f5fb;
+  --text-muted: #9aa1b9;
+  --text-faint: #6b7290;
+
+  /* Feedback */
+  --color-error: #fb7185;
+  --color-success: #34e5b0;
+
+  /* Elevation */
+  --shadow-soft: 0 20px 60px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 0 1px rgba(139, 92, 246, 0.15), 0 0 40px rgba(34, 211, 238, 0.12);
+
+  /* Motion */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-med: 320ms;
+
+  /* Radii */
+  --radius-lg: 24px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+/* =========================================================
+   RESET & BASE
+========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  position: relative;
+}
+
+h1, h2, h3 {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* =========================================================
+   AMBIENT BACKGROUND
+   Two soft, slowly-drifting gradient blobs give the dark
+   backdrop depth without stealing focus from the form.
+========================================================= */
+.aurora {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.55;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.aurora--one {
+  width: 46vw;
+  height: 46vw;
+  max-width: 620px;
+  max-height: 620px;
+  top: -12%;
+  left: -10%;
+  background: radial-gradient(circle at 30% 30%, var(--accent-violet-strong), transparent 70%);
+  animation: drift-one 18s ease-in-out infinite;
+}
+
+.aurora--two {
+  width: 40vw;
+  height: 40vw;
+  max-width: 560px;
+  max-height: 560px;
+  bottom: -14%;
+  right: -8%;
+  background: radial-gradient(circle at 70% 70%, var(--accent-cyan), transparent 70%);
+  animation: drift-two 20s ease-in-out infinite;
+}
+
+@keyframes drift-one {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(4%, 6%) scale(1.08); }
+}
+
+@keyframes drift-two {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-5%, -4%) scale(1.06); }
+}
+
+/* Faint grid to reinforce the "futuristic" surface */
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora { animation: none; }
+}
+
+/* =========================================================
+   LAYOUT
+========================================================= */
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+}
+
+/* =========================================================
+   GLASS CARD
+========================================================= */
+.card {
+  width: 100%;
+  max-width: 520px;
+  padding: 40px 40px 36px;
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-soft), var(--shadow-glow);
+  animation: card-rise 700ms var(--ease-smooth) both;
+}
+
+@keyframes card-rise {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card__header {
+  margin-bottom: 32px;
+}
+
+.card__eyebrow {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 10px;
+}
+
+.card__title {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.card__subtitle {
+  color: var(--text-muted);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   FORM FIELDS
+   Floating-label pattern: the label sits inside the input
+   until it gains value/focus, then rises above it.
+========================================================= */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.field {
+  position: relative;
+}
+
+.field__input {
+  width: 100%;
+  padding: 16px 16px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color var(--dur-fast) var(--ease-smooth),
+              background var(--dur-fast) var(--ease-smooth),
+              box-shadow var(--dur-fast) var(--ease-smooth);
+}
+
+.field__textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.5;
+}
+
+/* Floating label, positioned over the input's left padding */
+.field__label {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  font-size: 15px;
+  color: var(--text-faint);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform var(--dur-fast) var(--ease-smooth),
+              color var(--dur-fast) var(--ease-smooth);
+}
+
+/* Float the label up when input is focused or has content.
+   :placeholder-shown lets us detect "empty" without JS,
+   since every input carries an empty placeholder=" ". */
+.field__input:focus + .field__label,
+.field__input:not(:placeholder-shown) + .field__label {
+  transform: translateY(-27px) scale(0.82);
+  color: var(--accent-cyan);
+}
+
+/* Glowing focus state */
+.field__input:focus {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(139, 92, 246, 0.6);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.12), 0 0 24px rgba(34, 211, 238, 0.12);
+}
+
+/* Animated gradient underline that expands from the center on focus */
+.field__underline {
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: 0%;
+  height: 2px;
+  background: var(--accent-gradient);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  transition: width var(--dur-med) var(--ease-smooth);
+}
+
+.field__input:focus ~ .field__underline {
+  width: 94%;
+}
+
+/* Error state */
+.field.is-invalid .field__input {
+  border-color: var(--color-error);
+  background: rgba(251, 113, 133, 0.06);
+}
+
+.field.is-invalid .field__input:focus {
+  box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.14), 0 0 20px rgba(251, 113, 133, 0.18);
+}
+
+.field.is-invalid .field__label {
+  color: var(--color-error);
+}
+
+.field__error {
+  min-height: 18px;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--color-error);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity var(--dur-fast) var(--ease-smooth),
+              transform var(--dur-fast) var(--ease-smooth);
+}
+
+.field.is-invalid .field__error {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.field__meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.field__counter {
+  flex-shrink: 0;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.field__counter.is-near-limit {
+  color: var(--color-error);
+}
+
+/* =========================================================
+   SUBMIT BUTTON
+========================================================= */
+.submit-btn {
+  position: relative;
+  margin-top: 6px;
+  padding: 15px 24px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--accent-gradient);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform var(--dur-fast) var(--ease-smooth),
+              box-shadow var(--dur-fast) var(--ease-smooth);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.28);
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(124, 58, 237, 0.4), 0 0 30px rgba(34, 211, 238, 0.25);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+.submit-btn:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+}
+
+.submit-btn__spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+}
+
+/* Loading state: swap label for a spinner and disable interaction */
+.submit-btn.is-loading {
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.submit-btn.is-loading .submit-btn__label {
+  display: none;
+}
+
+.submit-btn.is-loading .submit-btn__spinner {
+  display: inline-block;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* =========================================================
+   SUCCESS MODAL
+========================================================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(6, 7, 14, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-med) var(--ease-smooth),
+              visibility 0s linear var(--dur-med);
+}
+
+.modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-med) var(--ease-smooth);
+}
+
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 32px 32px;
+  text-align: center;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-soft), var(--shadow-glow);
+  transform: scale(0.85) translateY(12px);
+  opacity: 0;
+  transition: transform var(--dur-med) var(--ease-smooth),
+              opacity var(--dur-med) var(--ease-smooth);
+}
+
+.modal-overlay.is-open .modal {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-smooth), color var(--dur-fast) var(--ease-smooth);
+}
+
+.modal__close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+
+.modal__icon {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 20px;
+}
+
+.modal__check {
+  width: 100%;
+  height: 100%;
+}
+
+.modal__check-circle {
+  stroke: var(--color-success);
+  stroke-width: 2.5;
+  stroke-dasharray: 151;
+  stroke-dashoffset: 151;
+  animation: draw-circle 520ms var(--ease-smooth) 150ms forwards;
+}
+
+.modal__check-mark {
+  stroke: var(--color-success);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  animation: draw-check 320ms var(--ease-smooth) 620ms forwards;
+}
+
+@keyframes draw-circle {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes draw-check {
+  to { stroke-dashoffset: 0; }
+}
+
+.modal__title {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.modal__desc {
+  font-size: 14.5px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 26px;
+}
+
+.modal__btn {
+  padding: 12px 32px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--accent-gradient);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-smooth),
+              box-shadow var(--dur-fast) var(--ease-smooth);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.28);
+}
+
+.modal__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(124, 58, 237, 0.4), 0 0 26px rgba(34, 211, 238, 0.25);
+}
+
+.modal__btn:focus-visible,
+.modal__close:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+========================================================= */
+@media (max-width: 600px) {
+  .card {
+    padding: 32px 24px 28px;
+    border-radius: 20px;
+  }
+
+  .card__title {
+    font-size: 24px;
+  }
+
+  .form {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .card__eyebrow {
+    font-size: 11.5px;
+  }
+
+  .field__input {
+    padding: 14px 14px 12px;
+    font-size: 14.5px;
+  }
+}
+
+/* Tablet: slightly wider card breathing room */
+@media (min-width: 601px) and (max-width: 900px) {
+  .card {
+    max-width: 560px;
+  }
+}

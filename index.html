@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get in Touch — Contact</title>
+
+  <!-- Google Fonts: Space Grotesk (display) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient background glows: purely decorative, hidden from assistive tech -->
+  <div class="aurora aurora--one" aria-hidden="true"></div>
+  <div class="aurora aurora--two" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <main class="page">
+    <section class="card" aria-labelledby="form-title">
+
+      <header class="card__header">
+        <span class="card__eyebrow">Let's build something</span>
+        <h1 class="card__title" id="form-title">Send us a message</h1>
+        <p class="card__subtitle">
+          Fill in the form below and our team will respond within one business day.
+        </p>
+      </header>
+
+      <!-- novalidate: we handle all validation ourselves in JavaScript -->
+      <form id="contactForm" class="form" novalidate>
+
+        <!-- Full Name -->
+        <div class="field" data-field="fullName">
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            class="field__input"
+            placeholder=" "
+            autocomplete="name"
+            aria-describedby="fullName-error"
+          />
+          <label for="fullName" class="field__label">Full Name</label>
+          <span class="field__underline" aria-hidden="true"></span>
+          <p class="field__error" id="fullName-error" role="alert"></p>
+        </div>
+
+        <!-- Email Address -->
+        <div class="field" data-field="email">
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="field__input"
+            placeholder=" "
+            autocomplete="email"
+            aria-describedby="email-error"
+          />
+          <label for="email" class="field__label">Email Address</label>
+          <span class="field__underline" aria-hidden="true"></span>
+          <p class="field__error" id="email-error" role="alert"></p>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="field" data-field="phone">
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            class="field__input"
+            placeholder=" "
+            autocomplete="tel"
+            aria-describedby="phone-error"
+          />
+          <label for="phone" class="field__label">Phone Number</label>
+          <span class="field__underline" aria-hidden="true"></span>
+          <p class="field__error" id="phone-error" role="alert"></p>
+        </div>
+
+        <!-- Subject -->
+        <div class="field" data-field="subject">
+          <input
+            type="text"
+            id="subject"
+            name="subject"
+            class="field__input"
+            placeholder=" "
+            autocomplete="off"
+            aria-describedby="subject-error"
+          />
+          <label for="subject" class="field__label">Subject</label>
+          <span class="field__underline" aria-hidden="true"></span>
+          <p class="field__error" id="subject-error" role="alert"></p>
+        </div>
+
+        <!-- Message -->
+        <div class="field field--textarea" data-field="message">
+          <textarea
+            id="message"
+            name="message"
+            class="field__input field__textarea"
+            placeholder=" "
+            rows="5"
+            aria-describedby="message-error message-counter"
+          ></textarea>
+          <label for="message" class="field__label">Message</label>
+          <span class="field__underline" aria-hidden="true"></span>
+          <div class="field__meta">
+            <p class="field__error" id="message-error" role="alert"></p>
+            <span class="field__counter" id="message-counter">0 / 500</span>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span class="submit-btn__label">Send Message</span>
+          <span class="submit-btn__spinner" aria-hidden="true"></span>
+        </button>
+
+      </form>
+    </section>
+  </main>
+
+  <!-- Success Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      aria-describedby="modal-desc"
+      id="modal"
+    >
+      <button class="modal__close" id="modalCloseIcon" aria-label="Close dialog">&times;</button>
+
+      <div class="modal__icon" aria-hidden="true">
+        <svg viewBox="0 0 52 52" class="modal__check">
+          <circle class="modal__check-circle" cx="26" cy="26" r="24" fill="none" />
+          <path class="modal__check-mark" fill="none" d="M14 27l7 7 17-17" />
+        </svg>
+      </div>
+
+      <h2 class="modal__title" id="modal-title">Message Sent Successfully!</h2>
+      <p class="modal__desc" id="modal-desc">
+        Thank you for contacting us. We'll get back to you soon.
+      </p>
+
+      <button class="modal__btn" id="modalCloseBtn">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
